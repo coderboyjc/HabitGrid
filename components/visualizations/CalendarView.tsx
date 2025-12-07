@@ -23,15 +23,9 @@ const CalendarView: React.FC<CalendarViewProps> = ({ habit, onToggle, compact = 
   };
 
   const weekDays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-  const today = new Date();
-  const isFuture = (d: Date) => {
-    const dd = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    const td = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    return dd.getTime() > td.getTime();
-  };
 
   return (
-    <div className={`w-full mx-auto ${compact ? '' : ''}`}>
+    <div className={`w-full mx-auto ${compact ? 'max-w-xs' : 'max-w-md'}`}>
       <div className="flex items-center justify-between mb-2">
         <h3 className={`font-semibold text-zinc-800 dark:text-zinc-200 ${compact ? 'text-sm' : 'text-base'}`}>
           {currentDate.toLocaleString('default', { month: 'long' })} <span className="text-zinc-400">{currentDate.getFullYear()}</span>
@@ -52,24 +46,22 @@ const CalendarView: React.FC<CalendarViewProps> = ({ habit, onToggle, compact = 
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-1 h-[105px]">
+      <div className="grid grid-cols-7 gap-1">
         {days.map((date, idx) => {
           const dateKey = formatDateKey(date);
           const isCompleted = habit.logs[dateKey];
           const isCurrentMonth = date.getMonth() === currentDate.getMonth();
           const theme = COLORS[habit.color];
-          const future = isFuture(date);
-
+          
           return (
             <button
               key={`${dateKey}-${idx}`}
-              onClick={() => { if (!future && isCurrentMonth) onToggle(date); }}
-              disabled={!isCurrentMonth || future}
+              onClick={() => onToggle(date)}
+              disabled={!isCurrentMonth}
               className={`
-                h-full flex items-center justify-center font-medium transition-all
-                ${compact ? 'text-xs' : 'text-sm'}
-                ${!isCurrentMonth ? 'opacity-0 pointer-events-none' : ''}
-                ${future ? 'opacity-40 pointer-events-none' : ''}
+                aspect-square rounded-md flex items-center justify-center font-medium transition-all
+                ${compact ? 'text-xs' : 'text-sm rounded-lg'}
+                ${!isCurrentMonth ? 'opacity-0' : ''}
                 ${isCompleted 
                    ? `${theme.fill} text-white shadow-sm` 
                    : 'bg-zinc-50 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700'}

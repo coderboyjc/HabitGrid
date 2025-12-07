@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Habit, ThemeColor } from '../types';
+import { Habit, ThemeColor, Frequency } from '../types';
 import { COLORS, ICONS } from '../constants';
 import { Check } from 'lucide-react';
 
@@ -14,10 +14,10 @@ const HabitForm: React.FC<HabitFormProps> = ({ initialData, onSubmit, onCancel }
   const [description, setDescription] = useState(initialData?.description || '');
   const [color, setColor] = useState<ThemeColor>(initialData?.color || 'emerald');
   const [icon, setIcon] = useState(initialData?.icon || 'activity');
+  const [frequency, setFrequency] = useState<Frequency>(initialData?.frequency || 'daily');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const frequency = initialData?.frequency || 'daily';
     onSubmit({ name, description, color, icon, frequency });
   };
 
@@ -50,7 +50,22 @@ const HabitForm: React.FC<HabitFormProps> = ({ initialData, onSubmit, onCancel }
         />
       </div>
 
-      {/* Frequency selection removed from creation/edit UI; default kept as 'daily' */}
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+           <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
+            Frequency
+          </label>
+          <select
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value as Frequency)}
+            className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-500"
+          >
+            <option value="daily">Every Day</option>
+            <option value="weekdays">Weekdays Only</option>
+            <option value="weekly">Once a Week</option>
+          </select>
+        </div>
+      </div>
 
       <div>
         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">
@@ -74,7 +89,7 @@ const HabitForm: React.FC<HabitFormProps> = ({ initialData, onSubmit, onCancel }
         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">
           Icon
         </label>
-        <div className="grid grid-cols-10 gap-2">
+        <div className="grid grid-cols-8 gap-2">
           {Object.entries(ICONS).map(([key, IconComponent]) => (
             <button
               key={key}
