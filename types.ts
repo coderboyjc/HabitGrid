@@ -1,6 +1,19 @@
 export type Frequency = 'daily' | 'weekly' | 'weekdays';
 
-export type ThemeColor = 'emerald' | 'blue' | 'rose' | 'amber' | 'violet' | 'slate';
+export type ThemeColor =
+  | 'emerald'
+  | 'blue'
+  | 'rose'
+  | 'amber'
+  | 'violet'
+  | 'slate'
+  | 'pink'
+  | 'teal'
+  | 'indigo'
+  | 'yellow'
+  | 'fuchsia'
+  | 'cyan'
+  | 'lime';
 
 export interface Habit {
   id: string;

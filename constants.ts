@@ -2,7 +2,8 @@ import { ThemeColor } from './types';
 import { 
   Activity, Book, Droplets, Dumbbell, Flame, 
   Heart, Moon, Sun, Zap, Coffee, Briefcase, 
-  Music, Smile, Star, Target 
+  Music, Smile, Star, Target,
+  Camera, Code, Film, Gift, Leaf, Bell, Calendar as CalendarIcon, Clock, DollarSign, Eye, Flag, Globe, MapPin, Play, Send, ShoppingCart
 } from 'lucide-react';
 
 export const COLORS: Record<ThemeColor, { base: string; bg: string; text: string; hover: string; ring: string; fill: string; empty: string }> = {
@@ -60,6 +61,69 @@ export const COLORS: Record<ThemeColor, { base: string; bg: string; text: string
     fill: 'bg-slate-500',
     empty: 'bg-slate-200 dark:bg-slate-800',
   },
+  pink: {
+    base: 'bg-pink-500',
+    bg: 'bg-pink-100 dark:bg-pink-900/20',
+    text: 'text-pink-600 dark:text-pink-400',
+    hover: 'hover:bg-pink-50 dark:hover:bg-pink-900/30',
+    ring: 'ring-pink-500',
+    fill: 'bg-pink-500',
+    empty: 'bg-pink-100/50 dark:bg-pink-900/20',
+  },
+  teal: {
+    base: 'bg-teal-500',
+    bg: 'bg-teal-100 dark:bg-teal-900/20',
+    text: 'text-teal-600 dark:text-teal-400',
+    hover: 'hover:bg-teal-50 dark:hover:bg-teal-900/30',
+    ring: 'ring-teal-500',
+    fill: 'bg-teal-500',
+    empty: 'bg-teal-100/50 dark:bg-teal-900/20',
+  },
+  indigo: {
+    base: 'bg-indigo-500',
+    bg: 'bg-indigo-100 dark:bg-indigo-900/20',
+    text: 'text-indigo-600 dark:text-indigo-400',
+    hover: 'hover:bg-indigo-50 dark:hover:bg-indigo-900/30',
+    ring: 'ring-indigo-500',
+    fill: 'bg-indigo-500',
+    empty: 'bg-indigo-100/50 dark:bg-indigo-900/20',
+  },
+  yellow: {
+    base: 'bg-yellow-500',
+    bg: 'bg-yellow-100 dark:bg-yellow-900/20',
+    text: 'text-yellow-600 dark:text-yellow-400',
+    hover: 'hover:bg-yellow-50 dark:hover:bg-yellow-900/30',
+    ring: 'ring-yellow-500',
+    fill: 'bg-yellow-500',
+    empty: 'bg-yellow-100/50 dark:bg-yellow-900/20',
+  },
+  fuchsia: {
+    base: 'bg-fuchsia-500',
+    bg: 'bg-fuchsia-100 dark:bg-fuchsia-900/20',
+    text: 'text-fuchsia-600 dark:text-fuchsia-400',
+    hover: 'hover:bg-fuchsia-50 dark:hover:bg-fuchsia-900/30',
+    ring: 'ring-fuchsia-500',
+    fill: 'bg-fuchsia-500',
+    empty: 'bg-fuchsia-100/50 dark:bg-fuchsia-900/20',
+  },
+  cyan: {
+    base: 'bg-cyan-500',
+    bg: 'bg-cyan-100 dark:bg-cyan-900/20',
+    text: 'text-cyan-600 dark:text-cyan-400',
+    hover: 'hover:bg-cyan-50 dark:hover:bg-cyan-900/30',
+    ring: 'ring-cyan-500',
+    fill: 'bg-cyan-500',
+    empty: 'bg-cyan-100/50 dark:bg-cyan-900/20',
+  },
+  lime: {
+    base: 'bg-lime-500',
+    bg: 'bg-lime-100 dark:bg-lime-900/20',
+    text: 'text-lime-600 dark:text-lime-400',
+    hover: 'hover:bg-lime-50 dark:hover:bg-lime-900/30',
+    ring: 'ring-lime-500',
+    fill: 'bg-lime-500',
+    empty: 'bg-lime-100/50 dark:bg-lime-900/20',
+  },
 };
 
 export const ICONS = {
@@ -78,4 +142,20 @@ export const ICONS = {
   smile: Smile,
   star: Star,
   target: Target,
+  camera: Camera,
+  code: Code,
+  film: Film,
+  gift: Gift,
+  leaf: Leaf,
+  bell: Bell,
+  calendar: CalendarIcon,
+  clock: Clock,
+  dollar: DollarSign,
+  eye: Eye,
+  flag: Flag,
+  globe: Globe,
+  pin: MapPin,
+  play: Play,
+  send: Send,
+  cart: ShoppingCart,
 };
