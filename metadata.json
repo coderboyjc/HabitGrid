@@ -1,0 +1,5 @@
+{
+  "name": "HabitGrid",
+  "description": "A minimalist, GitHub-style habit tracker to visualize your consistency with beautiful heatmaps and analytics.",
+  "requestFramePermissions": []
+}
